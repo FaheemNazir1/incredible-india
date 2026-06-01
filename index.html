@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore India's cultures, cuisines, and landmarks — state by state." />
+  <title>Incredible India | Cultural Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a href="#" class="logo">Incredible <span>India</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav">
+      <a href="#explore">Explore States</a>
+      <a href="#estimator">Trip Cost</a>
+      <a href="#seasons">Best Seasons</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">Interactive Cultural Showcase · 2024</p>
+        <h1>Discover India, <em>state by state</em></h1>
+        <p class="hero-lead">
+          Cultures, cuisines, and landmarks across 28+ states — with travel-cost estimates and best-season guides.
+        </p>
+        <div class="hero-actions">
+          <a href="#explore" class="btn btn-primary">Start Exploring</a>
+          <a href="#estimator" class="btn btn-outline">Estimate Your Trip</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong id="stateCount">28</strong><span>States &amp; UTs</span></div>
+          <div><strong>100+</strong><span>Landmarks</span></div>
+          <div><strong>50+</strong><span>Regional Dishes</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="explore">
+      <div class="container">
+        <div class="section-head">
+          <h2>Explore by State</h2>
+          <p>Tap any state to see culture, cuisine, landmarks, and travel tips.</p>
+        </div>
+        <div class="toolbar">
+          <input type="search" id="stateSearch" placeholder="Search states…" aria-label="Search states" />
+          <select id="regionFilter" aria-label="Filter by region">
+            <option value="all">All regions</option>
+            <option value="North">North</option>
+            <option value="South">South</option>
+            <option value="East">East</option>
+            <option value="West">West</option>
+            <option value="Central">Central</option>
+            <option value="Northeast">Northeast</option>
+          </select>
+        </div>
+        <div class="state-grid" id="stateGrid"></div>
+        <p class="empty-msg hidden" id="emptyMsg">No states match your search.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="estimator">
+      <div class="container">
+        <div class="section-head">
+          <h2>Travel Cost Estimator</h2>
+          <p>Rough daily budgets in INR — adjust for your style of travel.</p>
+        </div>
+        <form class="estimator-form" id="estimatorForm">
+          <div class="form-row">
+            <label for="estState">Destination state</label>
+            <select id="estState" required></select>
+          </div>
+          <div class="form-row two-col">
+            <div>
+              <label for="estDays">Trip length (days)</label>
+              <input type="number" id="estDays" min="1" max="60" value="5" required />
+            </div>
+            <div>
+              <label for="estTravelers">Travelers</label>
+              <input type="number" id="estTravelers" min="1" max="20" value="2" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="estTier">Budget style</label>
+            <select id="estTier">
+              <option value="budget">Budget (hostels, local food)</option>
+              <option value="mid">Mid-range (hotels, mixed dining)</option>
+              <option value="luxury">Luxury (premium stays &amp; experiences)</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">Calculate Estimate</button>
+        </form>
+        <div class="estimate-result hidden" id="estimateResult">
+          <p class="estimate-label">Estimated trip cost</p>
+          <p class="estimate-amount" id="estimateAmount"></p>
+          <p class="estimate-note" id="estimateNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="seasons">
+      <div class="container">
+        <div class="section-head">
+          <h2>Best Season Guide</h2>
+          <p>When to visit each destination for comfortable weather and festivals.</p>
+        </div>
+        <div class="season-table-wrap">
+          <table class="season-table">
+            <thead>
+              <tr>
+                <th>State</th>
+                <th>Best months</th>
+                <th>Why visit then</th>
+                <th>Avoid</th>
+              </tr>
+            </thead>
+            <tbody id="seasonTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Incredible India · Interactive Cultural Showcase · 2024</p>
+    <p class="footer-note">Open this folder in a browser — no build step required.</p>
+  </footer>
+
+  <dialog class="state-modal" id="stateModal">
+    <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    <div class="modal-inner" id="modalContent"></div>
+  </dialog>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
